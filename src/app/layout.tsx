@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://pranilbasnet.dev",
+    url: "https://parnil.com.np",
     siteName: "Pranil Basnet",
     title: "Pranil Basnet | Full-Stack Flutter Developer & AI/ML Enthusiast",
     description:
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: "https://pranilbasnet.dev",
+    canonical: "https://parnil.com.np",
   },
 };
 
