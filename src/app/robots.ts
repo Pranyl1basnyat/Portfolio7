@@ -1,3 +1,4 @@
+
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -6,6 +7,8 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://pranilbasnet.dev/sitemap.xml",
+    sitemap: "https://parnil.com.np/sitemap.xml",
+    host: "https://parnil.com.np",
   };
 }
+
