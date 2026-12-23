@@ -1,68 +1,135 @@
+
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
-  subsets: ["latin"],
   variable: "--font-inter",
+  subsets: ["latin"],
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  variable: "--font-jetbrains",
   display: "swap",
 });
+
+const siteUrl = "https://parnil.com.np";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "Pranil Basnet",
+      url: siteUrl,
+      image: `${siteUrl}/profile.png`,
+      jobTitle: "Full-Stack Flutter Developer",
+      description:
+        "Developer from Nepal specializing in Flutter, full-stack development, backend engineering, and AI/ML.",
+      sameAs: [
+        "https://github.com/Pranyl1basnyat/",
+        "https://www.linkedin.com/in/pranil-basnet-668b7942a",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: "Pranil Basnet Portfolio",
+      url: siteUrl,
+      description:
+        "Personal portfolio of Pranil Basnet, a full-stack developer from Nepal.",
+      inLanguage: "en",
+      publisher: {
+        "@id": `${siteUrl}/#person`,
+      },
+    },
+  ],
+};
 
 export const metadata: Metadata = {
-  title: "Pranil Basnet | Full-Stack Flutter Developer & AI/ML Enthusiast",
-  icons: {
-    icon: "/favicon.svg",
+  metadataBase: new URL(siteUrl),
+
+  title: {
+    default: "Pranil Basnet | Full-Stack Developer & AI/ML Enthusiast",
+    template: "%s | Pranil Basnet",
   },
+
   description:
-    "Pranil Basnet is a full-stack Flutter developer and AI/ML enthusiast building complete applications with Flutter, backend technologies, databases, and intelligent systems.",
+    "Pranil Basnet is a developer from Nepal specializing in Flutter, full-stack development, backend engineering, and AI/ML.",
+
+  applicationName: "Pranil Basnet Portfolio",
+
   keywords: [
     "Pranil Basnet",
-    "Flutter Developer",
-    "Full-Stack Developer",
-    "Backend Developer",
-    "AI/ML",
-    "Mobile Development",
-    "Nepal Developer",
+    "Flutter Developer Nepal",
+    "Full Stack Developer Nepal",
+    "Backend Developer Nepal",
+    "AI ML Developer",
+    "Software Engineer Nepal",
+    "Flutter Full Stack Developer",
+    "Next.js Developer Nepal",
   ],
-  authors: [{ name: "Pranil Basnet" }],
+
+  authors: [{ name: "Pranil Basnet", url: siteUrl }],
   creator: "Pranil Basnet",
+  publisher: "Pranil Basnet",
+
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+  },
+
+  alternates: {
+    canonical: "/",
+  },
+
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://parnil.com.np",
-    siteName: "Pranil Basnet",
-    title: "Pranil Basnet | Full-Stack Flutter Developer & AI/ML Enthusiast",
+    url: siteUrl,
+    siteName: "Pranil Basnet Portfolio",
+    title: "Pranil Basnet | Full-Stack Developer & AI/ML Enthusiast",
     description:
-      "I build scalable applications across mobile, web, backend, and intelligent systems—turning ideas into practical, production-ready products.",
+      "Explore my portfolio featuring Flutter applications, backend systems, full-stack development, and AI/ML projects.",
+    images: [
+      {
+        url: "/profile.png",
+        alt: "Pranil Basnet - Developer Portfolio",
+      },
+    ],
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "Pranil Basnet | Full-Stack Flutter Developer & AI/ML Enthusiast",
+    title: "Pranil Basnet | Full-Stack Developer & AI/ML Enthusiast",
     description:
-      "I build scalable applications across mobile, web, backend, and intelligent systems.",
+      "Full-stack development, Flutter, backend engineering, and AI/ML projects.",
+    images: ["/profile.png"],
   },
+
   robots: {
     index: true,
     follow: true,
-  },
-  alternates: {
-    canonical: "https://parnil.com.np",
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fafafa" },
     { media: "(prefers-color-scheme: dark)", color: "#090b11" },
   ],
-  width: "device-width",
-  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -72,9 +139,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${jetbrains.variable} font-sans`}>
+      <body className={`${inter.variable} ${jetbrainsMono.variable}`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         {children}
       </body>
     </html>
   );
 }
+
