@@ -80,7 +80,7 @@ export default function About() {
                 <div className="relative w-16 h-16 rounded-full overflow-hidden ring-2 ring-primary/30">
                   <Image
                     src={siteConfig.profileImage}
-                    alt={siteConfig.name}
+                    alt="Pranil Basnet, Full-Stack Flutter Developer from Nepal"
                     fill
                     sizes="64px"
                     className="object-cover"

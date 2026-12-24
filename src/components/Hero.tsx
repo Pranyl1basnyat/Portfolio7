@@ -142,7 +142,7 @@ export default function Hero() {
                 <div className="absolute inset-2.5 rounded-full overflow-hidden">
                   <Image
                     src={siteConfig.profileImage}
-                    alt={siteConfig.name}
+                    alt="Pranil Basnet, Full-Stack Flutter Developer from Nepal"
                     fill
                     sizes="(max-width: 768px) 256px, 288px"
                     className="object-cover"
